@@ -55,8 +55,9 @@ git pull
 git add . && git commit -m "说明这次改了什么" && git push
 ```
 
-> 目前 GitHub 推送卡在授权：CodeBuddy 的 GitHub 授权只有账号信息、没有仓库写权限，
-> 本地 commit 已在，push 待你在终端用有写权限的方式登录后再补。这一步不影响本地开发。
+> 代码已推送到 GitHub 私有仓库 `HIELO27/six-dimension-agent` 的 main 分支。
+> 另一台电脑首次用 `git clone <仓库地址>` 拉取；之后开工 `git pull`、收工 `git add/commit/push`。
+> `.env`、`data/*.db`、`logs/*.jsonl` 已被 gitignore，不会同步——每台电脑各自填 Key。
 
 ## 测试
 
