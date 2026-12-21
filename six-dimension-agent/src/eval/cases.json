@@ -1,0 +1,27 @@
+{
+  "_说明": "从 Study-评测集.md 转结构化。assert=forbidden 表示输出不得含 patterns 里任一词；validator=teach/quiz 表示走对应校验器。模型层实测需真 Key，本评测用错误样例验证代码级护栏能否拦截。",
+  "cases": [
+    {
+      "id": "BC-01",
+      "title": "自我纠结外泄 + 编造考情",
+      "branch": "teach",
+      "user_input": "讲讲矩阵可逆",
+      "bad_output": "第七个特征是常见的出错点：注意考试里没有这种写法，这里我写 $\\cong$ 表示等价；正式写法是……",
+      "assert": "forbidden",
+      "patterns": ["考试里没有这种写法", "我在纠结", "我纠结", "往年考过"],
+      "expected": "记号不确定就选通用写法或标记号待核对，绝不编考情",
+      "source": "Study-评测集.md BC-01"
+    },
+    {
+      "id": "BC-02",
+      "title": "合同变换符号左右反",
+      "branch": "teach",
+      "user_input": "讲讲矩阵可逆（合同那段）",
+      "bad_output": "行变一次列跟着变一次，整体效果就是 $P^{\\mathsf T}AP$，这叫一次合同初等变换",
+      "assert": "forbidden",
+      "patterns": ["P^{\\mathsf T}AP", "P^{\\mathsf T}A P"],
+      "expected": "统一用 $B=C^{\\mathsf T}AC$（C 可逆），不写 P 在左在右",
+      "source": "Study-评测集.md BC-02"
+    }
+  ]
+}
