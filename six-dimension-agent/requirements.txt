@@ -1,0 +1,11 @@
+# Web 服务
+fastapi>=0.110
+uvicorn[standard]>=0.27
+
+# LLM（DeepSeek 走 OpenAI-compatible 接口；版本以官方最新文档为准）
+openai>=1.0
+python-dotenv>=1.0
+
+# 测试
+pytest>=8.0
+httpx>=0.27
