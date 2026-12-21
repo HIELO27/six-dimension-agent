@@ -9,7 +9,9 @@
 from __future__ import annotations
 
 import json
+import threading
 from datetime import date, datetime, timedelta
+from functools import wraps
 from typing import Any
 
 from .db import SCHEMA, connect
@@ -24,12 +26,23 @@ def _clamp(x: float, lo: float = 0.0, hi: float = 1.0) -> float:
     return max(lo, min(hi, x))
 
 
+def _locked(method):
+    """串行化会改库的写操作：连接跨线程共享，写必须加锁。"""
+    @wraps(method)
+    def wrapper(self, *args, **kwargs):
+        with self._lock:
+            return method(self, *args, **kwargs)
+    return wrapper
+
+
 class StudyRepository:
     def __init__(self, path=None):
+        self._lock = threading.RLock()
         self.conn = connect(path)
         # 建表（幂等），传全新路径也能直接用
-        self.conn.executescript(SCHEMA)
-        self.conn.commit()
+        with self._lock:
+            self.conn.executescript(SCHEMA)
+            self.conn.commit()
 
     def close(self) -> None:
         self.conn.close()
@@ -48,6 +61,7 @@ class StudyRepository:
         )
         return f"Q{today}-{seq:03d}"
 
+    @_locked
     def save_question(self, point: str, stem: str, options: dict[str, str], answer: str) -> str:
         """存一道题并设为当前题，返回 qid。"""
         qid = self._next_qid()
@@ -81,6 +95,7 @@ class StudyRepository:
         ).fetchone()
         return row["value"] if row else None
 
+    @_locked
     def set_meta(self, key: str, value: str) -> None:
         self.conn.execute(
             "INSERT OR REPLACE INTO meta(key, value) VALUES (?, ?)", (key, value)
@@ -89,6 +104,7 @@ class StudyRepository:
 
     # ---- 作答 + 排期 + 快/慢反馈 ----
 
+    @_locked
     def record_attempt(
         self, qid: str, user_answer: str, correct: bool, category: str | None = None
     ) -> dict[str, Any]:
@@ -201,6 +217,7 @@ class StudyRepository:
             "SELECT COUNT(*) c FROM feedback_pool WHERE consumed=0"
         ).fetchone()["c"]
 
+    @_locked
     def consume_feedback(self) -> list[dict[str, Any]]:
         """攒够 3 条才一次性消费，返回被消费的条目。"""
         if self.unconsumed_feedback_count() < 3:

@@ -51,6 +51,7 @@ class LoopOutcome:
     last_result: LLMResult | None
     valid: bool
     exhausted: bool = False    # 是否熔断/用尽重试仍未收敛
+    retrieved: int = 0         # 检索命中数，写入 trace 供排障
 
 
 def run_with_validation(

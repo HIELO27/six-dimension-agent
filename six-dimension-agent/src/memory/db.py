@@ -63,7 +63,9 @@ CREATE INDEX IF NOT EXISTS idx_mistakes_due ON mistakes(next_review_date);
 def connect(path: str | Path | None = None) -> sqlite3.Connection:
     p = Path(path or DB_PATH)
     p.parent.mkdir(parents=True, exist_ok=True)
-    conn = sqlite3.connect(str(p))
+    # check_same_thread=False：FastAPI 同步 endpoint 跑在线程池，连接是进程级单例，
+    # 必须允许跨线程使用；并发写由 repository 层的锁串行化。
+    conn = sqlite3.connect(str(p), check_same_thread=False)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON")
     return conn

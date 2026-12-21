@@ -44,6 +44,7 @@ def do_teach(user_text: str, llm: LLMClient) -> tuple[str, LoopOutcome | None]:
         outcome = run_with_validation(llm, system, user_text, validate_teach)
     except MissingAPIKeyError:
         return _no_key_fallback("teach"), None
+    outcome.retrieved = len(segs)
     return outcome.content, outcome
 
 
@@ -57,6 +58,7 @@ def do_quiz(user_text: str, llm: LLMClient, repo: StudyRepository) -> tuple[str,
         outcome = run_with_validation(llm, system, user_text, validate_quiz)
     except MissingAPIKeyError:
         return _no_key_fallback("quiz"), None
+    outcome.retrieved = len(segs)
 
     if not outcome.valid:
         return outcome.content, outcome
@@ -130,6 +132,7 @@ def do_review(llm: LLMClient, repo: StudyRepository) -> tuple[str, LoopOutcome |
         outcome = run_with_validation(llm, system, user, validate_quiz)
     except MissingAPIKeyError:
         return _no_key_fallback("review"), None
+    outcome.retrieved = len(segs)
     head = f"【复习 · 第 1 道到期错题 · 考点 {item['point']}】\n\n"
     return head + outcome.content, outcome
 
