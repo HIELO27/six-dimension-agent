@@ -24,17 +24,7 @@
 - **GitHub**：托管远程 Git 仓库，便于备份、跨设备同步和协作。
 - 二者不是同一个东西：Git 是版本管理工具，GitHub 是远程平台。
 
-## 二、一次修改如何成为一个版本
-
-```text
-Working Directory（工作区）
-        ↓ git add
-Staging Area（暂存区）
-        ↓ git commit
-Local Repository（本地仓库）
-        ↓ git push
-Remote Repository（GitHub 远程仓库）
-```
+## 二、命令
 
 - `git status`：查看当前修改和 Git 状态。
 - `git add`：把选定修改放入暂存区，准备提交。
@@ -54,11 +44,7 @@ Remote Repository（GitHub 远程仓库）
 5. 公司电脑完成修改后，同样执行 `add → commit → push`。
 6. 回到家里电脑继续工作前，再执行 `pull`。
 
-注意：
-- Git 不是实时网盘。只修改但没有 commit、push 的内容，不会出现在另一台电脑上。
-- 切换设备时，先在当前设备提交并 push，再在另一台设备 pull。
-- 尽量避免两台电脑同时修改同一个文件，以减少冲突。
-- 不要把真实密钥、个人隐私数据或本地数据库误提交到仓库。
+
 
 ## 四、最重要的区分
 
@@ -71,19 +57,4 @@ Remote Repository（GitHub 远程仓库）
 | commit | 在本地形成一个版本记录 |
 | push | 把本地提交发送到远程 |
 | pull | 把远程更新取回并整合到本地 |
-
-## 五、复习时记住这条主线
-
-**README 讲清楚项目；.gitignore 划定管理边界；Git 记录版本；GitHub 保存远程版本；commit 保存一次本地快照；push 上传，pull 获取。**
-
-安全底线：真实 API Key 只保存在本地环境配置中，不要提交到 GitHub；一旦曾经提交，不能只靠补写 .gitignore 解决。
-
-## 六、本知识点的实践目标
-
-- 能说明 README、.gitignore、Git、GitHub 各自的作用。
-- 能解释工作区、暂存区、本地仓库、远程仓库之间的关系。
-- 能说清楚 `add → commit → push` 与 `pull` 的区别。
-- 能描述家里电脑与公司电脑之间的安全同步流程。
-- 知道 .gitignore 不能自动抹去已经跟踪或提交过的敏感文件。
-
 ---
